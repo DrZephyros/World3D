@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" class="viewer">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Viewer · World3D</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three/three.module.js",
+      "three/addons/": "./vendor/three/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+<div class="viewer-wrap">
+  <canvas id="scene"></canvas>
+</div>
+<div id="crosshair" class="crosshair"></div>
+
+<div class="hud" id="hud-top">
+  <div class="panel-box">
+    <h2 id="title">Loading…</h2>
+    <div class="sub" id="sub">WorldScript viewer</div>
+  </div>
+</div>
+
+<div class="hud" id="hud-right">
+  <div class="panel-box">
+    <span class="muted" id="fps">-- fps</span>
+    <button class="btn small" id="btn-pause" title="Pause (P)">Pause</button>
+    <a class="btn small" id="btn-source" href="language.html" target="_blank" title="Language reference">Language</a>
+    <button class="btn small" id="btn-src" title="Show the source">Source</button>
+  </div>
+</div>
+
+<div class="hud" id="hud-bottom">
+  <div id="cine-wrap">
+    <div class="copy-row" style="margin:0 0 4px"><span class="muted" id="cine-label" style="font-size:12px">Cinematic</span><span class="muted" id="cine-time" style="font-size:12px"></span></div>
+    <input type="range" id="cine" min="0" max="1" step="0.01" value="0">
+  </div>
+  <div id="modes"></div>
+  <div id="keys">WASD move · Mouse look (click the scene) · Shift sprint · Space jump / fly up · Ctrl fly down (free cam) · 1 walk · 2 free cam · 3+ cinematics · P pause · Esc release mouse</div>
+</div>
+
+<div id="hint-lock"><span>Click the scene to take control of the camera</span></div>
+<div id="loading">Loading world…</div>
+
+<div id="errors-box">
+  <div class="panel">
+    <h2 id="err-title">This world has errors</h2>
+    <p class="muted">Fix these lines in your .world file, then reload or upload it again.</p>
+    <ul id="err-list"></ul>
+    <div style="margin-top:14px; display:flex; gap:8px"><a class="btn" href="upload.html">Back to upload</a><a class="btn" href="language.html" target="_blank">Language reference</a></div>
+  </div>
+</div>
+
+<div id="source-box" style="position:fixed; inset:0; display:none; background:rgba(5,6,9,.92); z-index:40; padding:24px; overflow:auto;">
+  <div class="copy-row"><h2 id="src-title" style="margin:0">Source</h2><button class="btn small" id="src-close">Close</button></div>
+  <pre class="block" id="src-text"></pre>
+</div>
+
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>

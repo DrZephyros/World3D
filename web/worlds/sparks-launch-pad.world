@@ -1,0 +1,54 @@
+# Sparks Launch Pad
+# A rocket on a pad at night: sparks, smoke, a rotating gantry arm and a tracking
+# camera shot. Good for cinematic lighting and particle work.
+
+world "Sparks Launch Pad"
+seed 42
+
+sky preset night
+fog density 0.004 color #1a2236
+sun dir 0.3 0.7 0.4 color #6b7fb8 intensity 0.8 shadows on
+ambient color #33405e intensity 0.5
+exposure 1.1
+bloom 1.0
+
+ground size 900 color #3a3f49 texture concrete rough 0.7 y 0
+
+# ----- launch pad -----
+box pad at 0 0.6 0 size 40 1.2 40 color #55595f rough 0.6 metal 0.2
+box tower at 22 14 -14 size 3 28 3 color #d9dde3 metal 0.5 rough 0.4
+box tower_arm at 13 22 -14 size 18 1 1 color #f0a202 metal 0.4 rough 0.5
+cylinder rocket_base at 0 12 0 radius 2.5 height 4 color #f1f4f7 metal 0.4 rough 0.3
+cylinder rocket_body at 0 22 0 radius 2.5 height 14 color #eef1f4 metal 0.4 rough 0.3
+sphere rocket_nose at 0 31 0 radius 2.5 color #e63946 metal 0.4 rough 0.3
+box rocket_fin_a at 2.7 6 0 size 0.3 6 3 color #e63946 solid off
+box rocket_fin_b at -2.7 6 0 size 0.3 6 3 color #e63946 solid off
+
+# ----- ignition lights and sparks -----
+light pad_glow at 0 1 0 color #ff8c42 intensity 80 range 40
+flicker pad_glow amount 0.4 speed 14
+light ground_flame at 0 2 0 color #ffb347 intensity 40 range 22
+flicker ground_flame amount 0.5 speed 22
+particles pad_sparks at 0 1 0 kind sparks rate 500 spread 7 height 6 color #ffb347 size 0.12 speed 1.4
+particles exhaust at 0 0 0 kind smoke rate 180 spread 9 height 22 color #a8b0bd size 0.9 speed 1
+particles stars_drift at 0 0 0 kind fireflies rate 120 spread 120 height 60 color #9fd8ff size 0.15 speed 0.3
+
+# ----- the rocket shakes on the pad -----
+bob rocket_body axis y amplitude 0.06 period 0.25
+spin tower_arm axis y speed 2
+
+# ----- safety cones lit by crew lamps -----
+scatter cones within -40 -40 40 40 kind cylinder footprint 0.6 0.6 hrange 1 1 colors #ff6a00 #ffffff count 18 seed 6 clear 0 0 14
+scatter crew_lamps within -30 -30 30 30 kind light hrange 4 6 intensity 25 range 12 colors #ffffff #ffe0a0 count 6 seed 9
+
+player at -20 2 -26 speed 5 jump 6 gravity 24
+
+cinematic liftoff duration 32s once
+  key 0s at -60 6 -60 look 0 6 0 fov 50
+  key 8s at -20 4 -35 look 0 10 0 fov 48 ease inout
+  key 16s at 40 25 -25 look 0 14 0 fov 46 ease inout
+  key 24s at 45 60 -60 look 0 38 0 fov 42 ease inout
+  key 32s at 0 120 -160 look 0 60 0 fov 40 ease inout
+end
+
+start cinematic liftoff

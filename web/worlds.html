@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Premade worlds · World3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">World<span>3D</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a class="active" href="worlds.html">Premade worlds</a>
+    <a href="upload.html">Upload .world</a>
+    <a href="language.html">Language</a>
+    <a href="prompt.html">AI prompt</a>
+  </nav>
+  <div class="header-spacer"></div>
+  <span class="badge">WorldScript v1.0</span>
+</header>
+<main>
+  <section>
+    <div class="eyebrow">Premade worlds</div>
+    <h2>Pick a world and step inside</h2>
+    <p class="lead">Each world opens in the viewer. Press <b>1</b> to walk (with physics), <b>2</b> for the free camera, and <b>3+</b> for cinematic camera shots. Open the source of any world from the viewer or in <a href="language.html">the language reference</a>.</p>
+    <div class="grid" id="grid"><p class="muted">Loading worlds…</p></div>
+  </section>
+</main>
+<footer>Each world opens in the viewer. Upload your own on the <a href="upload.html">Upload page</a>.</footer>
+<script type="module">
+  const grid = document.getElementById('grid');
+  try {
+    const list = await (await fetch('worlds/index.json')).json();
+    grid.innerHTML = '';
+    for (const w of list) {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = `viewer.html?world=${encodeURIComponent(w.id)}`;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      const img = w.image ? `<img src="${w.image}" alt="">` : '';
+      a.innerHTML = `
+        <div class="thumb" style="--thumb:${w.thumb}">${img}<span class="tag">${w.mood}</span></div>
+        <h3>${w.title}</h3>
+        <p>${w.description}</p>
+        <div class="tags">${w.tags.map(t => `<span>${t}</span>`).join('')}</div>
+        <div class="muted" style="font-size:13px">Open in viewer ↗</div>`;
+      grid.appendChild(a);
+    }
+  } catch (e) {
+    grid.innerHTML = `<p class="muted">Could not load the world list: ${e.message}</p>`;
+  }
+</script>
+</body>
+</html>

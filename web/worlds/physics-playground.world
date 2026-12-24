@@ -1,0 +1,57 @@
+# Physics Playground
+# A test bed for the physics engine: stacked crates, bouncing balls, a staircase
+# and a wall to smash. Every dynamic object falls, collides and rolls for real.
+
+world "Physics Playground"
+seed 3
+
+sky preset day
+fog density 0.0008 color #dfe9f5
+sun dir 0.5 0.8 0.2 color #fff6e6 intensity 3.2 shadows on
+ambient color #d6e6ff intensity 0.6
+exposure 1.0
+bloom 0.2
+
+ground size 500 color #7d8793 texture concrete rough 0.8 y 0
+
+# ----- staircase to climb (solid, walkable) -----
+box step_1 at 10 0.2 0 size 4 0.4 4 color #e0e0e0 rough 0.6
+box step_2 at 14 0.5 0 size 4 1.0 4 color #cfd6df rough 0.6
+box step_3 at 18 0.8 0 size 4 1.6 4 color #bcc6d2 rough 0.6
+box step_4 at 22 1.1 0 size 4 2.2 4 color #a9b5c4 rough 0.6
+box platform at 28 2.5 0 size 8 5 8 color #7c8ea6 rough 0.5
+
+# ----- crate tower to knock over -----
+box tower_1 at -12 0.5 -8 size 2 1 2 color #e76f51 dynamic mass 2 bounce 0.1 rough 0.8
+box tower_2 at -12 1.5 -8 size 2 1 2 color #f4a261 dynamic mass 2 bounce 0.1 rough 0.8
+box tower_3 at -12 2.5 -8 size 2 1 2 color #e9c46a dynamic mass 2 bounce 0.1 rough 0.8
+box tower_4 at -12 3.5 -8 size 2 1 2 color #2a9d8f dynamic mass 2 bounce 0.1 rough 0.8
+box tower_5 at -12 4.5 -8 size 2 1 2 color #264653 dynamic mass 2 bounce 0.1 rough 0.8
+
+# ----- bouncing balls -----
+sphere ball_a at -2 8 6 radius 0.8 color #ff006e dynamic mass 1 bounce 0.85 rough 0.2 metal 0.1
+sphere ball_b at 0 12 6 radius 0.5 color #3a86ff dynamic mass 1 bounce 0.9 rough 0.15 metal 0.3
+sphere ball_c at 2 14 6 radius 0.3 color #ffbe0b dynamic mass 0.5 bounce 0.95 rough 0.1 metal 0.6
+
+# ----- a wall of bricks -----
+box wall_base at -24 0.5 14 size 1 1 1 color #b5651d dynamic mass 1 bounce 0.1 rough 0.9
+box wall_2 at -24 1.5 14 size 1 1 1 color #b5651d dynamic mass 1 bounce 0.1 rough 0.9
+box wall_3 at -23 0.5 14 size 1 1 1 color #b5651d dynamic mass 1 bounce 0.1 rough 0.9
+box wall_4 at -23 1.5 14 size 1 1 1 color #b5651d dynamic mass 1 bounce 0.1 rough 0.9
+
+# ----- glowing markers so you can see the physics happen -----
+light marker_a at -12 6 -8 color #ffd166 intensity 18 range 14
+light marker_b at 28 6 0 color #06d6a0 intensity 18 range 14
+flicker marker_a amount 0.2 speed 4
+
+particles dust_puffs at 0 0 0 kind dust rate 120 spread 30 height 3 color #d0d6de size 0.1 speed 0.4
+
+player at -4 2 -4 speed 6 jump 8 gravity 24 height 1.8 radius 0.35
+
+cinematic showcase duration 20s loop
+  key 0s at -30 10 -30 look -12 2 -8 fov 50
+  key 10s at 30 14 20 look 10 2 0 fov 45 ease inout
+  key 20s at -30 10 -30 look -12 2 -8 fov 50 ease inout
+end
+
+start player

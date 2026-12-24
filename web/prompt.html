@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI prompt · World3D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html">World<span>3D</span></a>
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="worlds.html">Premade worlds</a>
+    <a href="upload.html">Upload .world</a>
+    <a href="language.html">Language</a>
+    <a class="active" href="prompt.html">AI prompt</a>
+  </nav>
+  <div class="header-spacer"></div>
+  <span class="badge">WorldScript v1.0</span>
+</header>
+<main>
+  <section>
+    <div class="eyebrow">Create with AI</div>
+    <h2>Prompt for generating worlds</h2>
+    <p class="lead">Describe the world you want. The prompt below already contains the full WorldScript reference, so any AI assistant can write a valid <code>.world</code> file. Copy it, paste it into your AI, then upload the result.</p>
+
+    <div class="panel" style="margin-bottom:18px">
+      <div class="copy-row"><h3 style="margin:0">1. Describe your world</h3></div>
+      <textarea class="editor" id="idea" style="min-height:110px" placeholder="e.g. a rainy night market with glowing lanterns, a canal boat ride and fireworks over the rooftops"></textarea>
+    </div>
+
+    <div class="panel">
+      <div class="copy-row">
+        <h3 style="margin:0">2. Copy the prompt</h3>
+        <div style="display:flex; gap:8px"><button class="btn small primary" id="copy">Copy prompt</button></div>
+      </div>
+      <pre class="block" id="out"></pre>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="copy-row"><h3 style="margin:0">3. Check the AI's answer</h3><button class="btn small" id="check">Check file</button></div>
+      <p class="muted" style="margin:0 0 10px">Paste the world file the AI wrote. It is checked in your browser, and any problems are shown with line numbers.</p>
+      <textarea class="editor" id="answer" style="min-height:160px" spellcheck="false" placeholder="Paste the .world file here"></textarea>
+      <div id="answer-result"></div>
+      <div style="margin-top:10px; display:flex; gap:8px"><button class="btn small" id="open" disabled>Open in viewer ↗</button><a class="btn small ghost" href="language.html" target="_blank">Language reference</a></div>
+    </div>
+  </section>
+</main>
+<footer>The prompt is generated locally from the same reference as the Language page.</footer>
+<script type="module">
+  import { buildPrompt } from './js/docs.js';
+  import { parseWorld } from './js/worldlang.js';
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const render = () => { $('out').textContent = buildPrompt($('idea').value); };
+  $('idea').addEventListener('input', render);
+  render();
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('out').textContent); $('copy').textContent = 'Copied ✓'; }
+    catch { $('copy').textContent = 'Select the text and copy'; }
+    setTimeout(() => ($('copy').textContent = 'Copy prompt'), 1800);
+  });
+  let ok = false;
+  $('check').addEventListener('click', () => {
+    const text = $('answer').value;
+    // Pull the code block out if the AI wrapped the file in ```
+    const m = text.match(/```(?:\w+)?\n([\s\S]*?)```/);
+    const src = m ? m[1] : text;
+    const { scene, errors } = parseWorld(src);
+    ok = errors.length === 0 && src.trim().length > 0;
+    if (errors.length) {
+      $('answer-result').innerHTML = `<div class="status bad"><b>${errors.length} problem${errors.length > 1 ? 's' : ''}:</b><ul>${errors.slice(0, 30).map(e => `<li>line ${e.line}: ${esc(e.message)}</li>`).join('')}</ul></div>`;
+    } else {
+      $('answer-result').innerHTML = `<div class="status ok"><b>Valid: “${esc(scene.title)}”</b> · ${scene.objects.length} objects, ${scene.lights.length} lights, ${Object.keys(scene.cinematics).length} cinematic(s).</div>`;
+      sessionStorage.setItem('world3d.answer', src);
+    }
+    $('open').disabled = !ok;
+  });
+  $('open').addEventListener('click', () => {
+    const src = $('answer').value.match(/```(?:\w+)?\n([\s\S]*?)```/)?.[1] ?? $('answer').value;
+    localStorage.setItem('world3d.upload', JSON.stringify({ name: 'AI world', text: src, at: Date.now() }));
+    window.open('viewer.html?local=1', '_blank', 'noopener');
+  });
+</script>
+</body>
+</html>
