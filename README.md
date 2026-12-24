@@ -6,16 +6,16 @@ World3D is a browser-based 3D world engine driven by **WorldScript**, a small li
 - **Engine:** Three.js renderer with physically based materials, image-based sky lighting, soft shadows,
   ACES tone mapping, bloom, animated water, particle effects, real-time collision physics (gravity, jumping,
   AABB collision, rigid bodies) and key-framed cinematic cameras.
-- **Interpreter:** `web/js/worldlang.js` parses `.world` files and reports errors with line numbers.
+- **Interpreter:** `docs/js/worldlang.js` parses `.world` files and reports errors with line numbers.
 - **Website:** premade worlds, `.world` upload (opens in a new viewer tab), the language reference and an AI prompt
   generator that includes the full language reference.
 
 ## Run it
 
-No build step. Serve the `web/` folder with any static server, for example:
+No build step. Serve the `docs/` folder with any static server, for example:
 
 ```bash
-python3 -m http.server 8000 --directory web --bind 0.0.0.0
+python3 -m http.server 8000 --directory docs --bind 0.0.0.0
 ```
 
 Then open `http://localhost:8000` (or the live preview URL).
@@ -37,7 +37,7 @@ Then open `http://localhost:8000` (or the live preview URL).
 
 ## Premade worlds
 
-Located in `web/worlds/` and listed in `web/worlds/index.json`:
+Located in `docs/worlds/` and listed in `docs/worlds/index.json`:
 
 | File | Description |
 | --- | --- |
@@ -75,7 +75,7 @@ Parses every premade world, checks that all documented examples are valid syntax
 ## Layout
 
 ```
-web/
+docs/
   index.html, worlds.html, upload.html, viewer.html, language.html, prompt.html
   css/style.css
   js/worldlang.js   WorldScript parser (no DOM)

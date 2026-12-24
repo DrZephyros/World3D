@@ -1,5 +1,5 @@
-import { parseWorld } from '../web/js/worldlang.js';
-import { CATEGORIES } from '../web/js/docs.js';
+import { parseWorld } from '../docs/js/worldlang.js';
+import { CATEGORIES } from '../docs/js/docs.js';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -7,8 +7,8 @@ import fs from 'fs';
 
 let fails = 0;
 // 1. every shipped world parses cleanly
-for (const f of fs.readdirSync(path.join(root, 'web/worlds')).filter(f => f.endsWith('.world'))) {
-  const r = parseWorld(fs.readFileSync(path.join(root, 'web/worlds', f), 'utf8'));
+for (const f of fs.readdirSync(path.join(root, 'docs/worlds')).filter(f => f.endsWith('.world'))) {
+  const r = parseWorld(fs.readFileSync(path.join(root, 'docs/worlds', f), 'utf8'));
   if (!r.ok) fails++;
   console.log(r.ok ? 'PASS' : 'FAIL', f, r.errors.map(e => e.line + ':' + e.message).join('; '));
 }
@@ -47,7 +47,7 @@ const s2 = parseWorld('seed 9\nscatter t within 0 0 10 10 kind box count 25 foot
 console.log('scatter count', s1.scene.objects.length, 'deterministic', JSON.stringify(s1.scene.objects[0].pos) === JSON.stringify(s2.scene.objects[0].pos));
 
 // 5. cinematic structure
-const c = parseWorld(fs.readFileSync(path.join(root, 'web/worlds/harbor-dusk.world'), 'utf8')).scene.cinematics.flyover;
+const c = parseWorld(fs.readFileSync(path.join(root, 'docs/worlds/harbor-dusk.world'), 'utf8')).scene.cinematics.flyover;
 console.log('cinematic', c.name, c.duration, c.mode, c.keys.length, c.keys.map(k => k.t).join(','));
 
 console.log(fails ? 'FAILURES: ' + fails : 'ALL CORE CHECKS PASSED');
